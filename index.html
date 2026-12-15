@@ -381,7 +381,7 @@ footer .meta{flex-direction:column;justify-content:center;text-align:center}
 <button class="totop" type="button" id="totop" aria-label="Back to top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="ck" id="ck" role="dialog" aria-live="polite" aria-labelledby="ckt" hidden>
 <h2 id="ckt">Cookies</h2>
-<p>We don't use any tracking or advertising cookies. If we add privacy-friendly visitor statistics later, they will only run if you accept. Your choice is saved on this device only.</p>
+<p>We'd like to use Google Analytics cookies to see how visitors find and use our site, so we can make it better. They're only set if you accept. We don't use advertising cookies, and you can change your mind any time under Cookie settings at the bottom of the page.</p>
 <div class="b"><button class="ok" type="button" data-v="yes">Accept</button><button type="button" data-v="no">Decline</button></div>
 </div>
 <script>
@@ -408,10 +408,13 @@ var K='swl-consent',ck=document.getElementById('ck');
 function get(){try{return localStorage.getItem(K)}catch(e){return null}}
 function show(){ck.hidden=false;requestAnimationFrame(function(){ck.classList.add('show')})}
 function hide(){ck.classList.remove('show');setTimeout(function(){ck.hidden=true},400)}
+var GA='G-KF775FSXRM',gaOn=false;
+function loadGA(){if(gaOn||!/^G-[A-Z0-9]+$/.test(GA))return;gaOn=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA);var sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(sc)}
+function dropGA(){window['ga-disable-'+GA]=true;var h=location.hostname.split('.').slice(-2).join('.');document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(/^_ga/.test(n)){['','; domain=.'+h,'; domain='+location.hostname].forEach(function(d){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+d})}})}
 ck.addEventListener('click',function(e){var v=e.target.getAttribute('data-v');if(!v)return;try{localStorage.setItem(K,v)}catch(x){}hide();
-/* if(v==='yes'){ load analytics here } */});
+if(v==='yes')loadGA();else if(gaOn){dropGA();location.reload()}else dropGA()});
 document.getElementById('ckopen').addEventListener('click',show);
-if(!get())setTimeout(show,900);
+if(get()==='yes')loadGA();else if(!get())setTimeout(show,900);
 // back to top
 var tt=document.getElementById('totop');
 var onS=function(){tt.classList.toggle('show',scrollY>600)};addEventListener('scroll',onS,{passive:true});onS();
