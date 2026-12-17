@@ -2,10 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://slovakiawithlove.com/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <image:image><image:loc>https://slovakiawithlove.com/images/zelene-pleso-high-tatras-2400.jpg</image:loc></image:image>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://slovakiawithlove.com/images/tatras-lake-peaks-cloud-2400.jpg</image:loc></image:image>
     <image:image><image:loc>https://slovakiawithlove.com/images/slovakia-with-love-family-1600.jpg</image:loc></image:image>
+    <image:image><image:loc>https://slovakiawithlove.com/images/frosted-forest-hikers-tatras-2400.jpg</image:loc></image:image>
+    <image:image><image:loc>https://slovakiawithlove.com/images/hikers-shadows-low-tatras-1600.jpg</image:loc></image:image>
+    <image:image><image:loc>https://slovakiawithlove.com/images/zelene-pleso-lake-960.jpg</image:loc></image:image>
     <image:image><image:loc>https://slovakiawithlove.com/images/ski-touring-tatras-1600.jpg</image:loc></image:image>
-    <image:image><image:loc>https://slovakiawithlove.com/images/winter-sun-high-tatras-1600.jpg</image:loc></image:image>
   </url>
 </urlset>
