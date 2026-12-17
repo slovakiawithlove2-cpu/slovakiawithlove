@@ -127,9 +127,9 @@ img{max-width:100%}
 .band::after{content:"";position:absolute;inset:0;background:rgba(14,12,32,.5)}
 .band .in{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:120px clamp(22px,5vw,72px);text-align:center}
 .band .eyebrow{color:rgba(248,252,255,.7)}
-.band .quote{color:#F8FCFF;font-size:clamp(38px,5vw,76px);line-height:1.08}
+.band .quote{margin:0;color:#F8FCFF;font-size:clamp(38px,5vw,76px);line-height:1.08}
 .band .quote em{color:#F1C5B4}
-.band p{margin:36px auto 0;max-width:560px;font-size:16px;line-height:1.7;color:rgba(248,252,255,.78)}
+.band p:not(.quote){margin:36px auto 0;max-width:560px;font-size:16px;line-height:1.7;color:rgba(248,252,255,.78)}
 /* tiles */
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(56px,6vw,90px) clamp(20px,2.4vw,36px);margin-top:clamp(64px,8vw,110px)}
 .tiles article{grid-column:span 2;min-width:0}
@@ -218,9 +218,9 @@ footer .big{display:block;width:100%;height:auto;margin-bottom:-2px}
 .totop.show{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{background:var(--head);color:var(--bg)}
 /* cookie bar */
-.ck{position:fixed;z-index:60;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,22px);width:min(460px,calc(100% - 24px));flex-wrap:wrap;display:flex;align-items:center;gap:20px;padding:14px 14px 14px 22px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 40px rgba(14,12,32,.18);transform:translateY(16px);opacity:0;transition:opacity .4s,transform .4s}
+.ck{position:fixed;z-index:60;gap:12px!important;padding:14px 16px!important;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,22px);width:min(330px,calc(100% - 24px));flex-wrap:wrap;display:flex;align-items:center;gap:20px;padding:14px 14px 14px 22px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 40px rgba(14,12,32,.18);transform:translateY(16px);opacity:0;transition:opacity .4s,transform .4s}
 .ck.show{opacity:1;transform:none}
-.ck p{margin:0;flex:1 1 100%;font-size:13px;line-height:1.55;color:var(--muted)}
+.ck p{margin:0;flex:1 1 100%;font-size:12px;line-height:1.55;color:var(--muted)}
 .ck p b{color:var(--head);font-weight:600}
 .ck .b{display:flex;gap:8px;flex:none}
 .ck button{height:38px;padding:0 16px;border-radius:2px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border:1px solid var(--head);background:transparent;color:var(--head)}
@@ -441,7 +441,7 @@ footer .meta{flex-direction:column;justify-content:center;text-align:center}
 </footer>
 <button class="totop" type="button" id="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div class="ck" id="ck" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
-<p><b>Cookies.</b> We'd like to use Google Analytics to see how visitors use the site. Cookies are only set if you accept, and we never use advertising cookies.</p>
+<p><b>Cookies.</b> May we use Google Analytics to see how the site is used? No advertising cookies, ever.</p>
 <div class="b"><button class="ok" type="button" data-v="yes">Accept</button><button type="button" data-v="no">Decline</button></div>
 </div>
 <script>
@@ -493,9 +493,9 @@ function split(el){Array.prototype.slice.call(el.childNodes).forEach(function(n)
 var heads=document.querySelectorAll('.split');
 heads.forEach(function(h){split(h);h.querySelectorAll('.w>span').forEach(function(s,i){s.style.transitionDelay=(i*80)+'ms'})});
 var h1=document.getElementById('h1');setTimeout(function(){h1.classList.add('in')},250);
-var els=document.querySelectorAll('.sec .eyebrow,.band .eyebrow,.band p,.intro,.copy>p,.sig,.fam,.trio figure,.tiles article,.stats>div,.hikes .acts,.dl,.badges,.hikes figure,.vid,.watch .tl,.map-fig,.cities li,.map-note,#f,.soc,footer .meta');
+var els=document.querySelectorAll('.sec .eyebrow,.band .eyebrow,.band p:not(.quote),.intro,.copy>p,.sig,.fam,.trio figure,.tiles article,.stats>div,.hikes .acts,.dl,.badges,.hikes figure,.vid,.watch .tl,.map-fig,.cities li,.map-note,#f,.soc,footer .meta');
 els.forEach(function(e){e.classList.add('rv');var i=Array.prototype.indexOf.call(e.parentNode.children,e);e.style.transitionDelay=Math.min(i,6)*90+'ms'});
-var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var t=x.target;io.unobserve(t);t.classList.add('in');if(t.classList.contains('rv'))setTimeout(function(){t.classList.remove('rv','in');t.style.transitionDelay=''},1800)})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var t=x.target;io.unobserve(t);t.classList.add('in');if(t.classList.contains('rv')&&!t.classList.contains('split'))setTimeout(function(){t.classList.remove('rv','in');t.style.transitionDelay=''},1800)})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
 els.forEach(function(e){io.observe(e)});heads.forEach(function(h){if(h!==h1)io.observe(h)});
 })();
 </script>
