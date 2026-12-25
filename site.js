@@ -27,7 +27,7 @@ catch(_){fn.textContent='Sorry, something went wrong. Please email us at hello@s
 (function(){
 var K='swl-consent',ck=document.getElementById('ck');
 function get(){try{return localStorage.getItem(K)}catch(e){return null}}
-function lift(){var t=document.getElementById('totop');if(t)t.style.bottom=ck.classList.contains('show')?(ck.offsetHeight+parseFloat(getComputedStyle(ck).bottom)+12)+'px':''}
+function lift(){var t=document.getElementById('totop');if(t)t.style.bottom=ck.classList.contains('show')&&ck.getBoundingClientRect().right+12>t.getBoundingClientRect().left?(ck.offsetHeight+parseFloat(getComputedStyle(ck).bottom)+12)+'px':''}
 function show(){ck.hidden=false;requestAnimationFrame(function(){ck.classList.add('show');lift()})}
 function hide(){ck.classList.remove('show');lift();setTimeout(function(){ck.hidden=true},400)}
 var GA='G-KF775FSXRM',gaOn=false;

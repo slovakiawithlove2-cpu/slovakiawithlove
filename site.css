@@ -176,13 +176,14 @@ footer .big{display:block;width:100%;height:auto;margin-bottom:-2px}
 .totop.show{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{background:var(--head);color:var(--bg)}
 /* cookie bar */
-.ck{position:fixed;z-index:60;gap:12px!important;padding:14px 16px!important;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,22px);width:min(330px,calc(100% - 24px));flex-wrap:wrap;display:flex;align-items:center;gap:20px;padding:14px 14px 14px 22px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 40px rgba(14,12,32,.18);transform:translateY(16px);opacity:0;transition:opacity .4s,transform .4s}
+.ck{position:fixed;z-index:60;gap:12px!important;padding:14px 16px!important;left:0;right:0;margin-inline:auto;bottom:clamp(12px,2vw,22px);width:min(460px,calc(100% - 24px));flex-wrap:wrap;display:flex;align-items:center;gap:20px;padding:14px 14px 14px 22px;background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 40px rgba(14,12,32,.18);transform:translateY(16px);opacity:0;transition:opacity .4s,transform .4s}
 .ck.show{opacity:1;transform:none;pointer-events:auto}
 .ck[hidden]{display:none!important}
 .ck:not(.show){pointer-events:none}
-.ck p{margin:0;flex:1 1 100%;font-size:12px;line-height:1.55;color:var(--muted)}
+.ck p{margin:0;text-align:center;text-wrap:balance;flex:1 1 100%;font-size:12px;line-height:1.55;color:var(--muted)}
 .ck p b{color:var(--head);font-weight:600}
-.ck .b{display:flex;gap:8px;flex:none}
+.ck .b{display:flex;gap:8px;flex:1 1 100%}
+.ck .b button{flex:1}
 .ck button{height:38px;padding:0 16px;border-radius:2px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;border:1px solid var(--head);background:transparent;color:var(--head)}
 .ck button.ok{background:var(--head);color:var(--bg)}
 /* word reveal + pop-in */
