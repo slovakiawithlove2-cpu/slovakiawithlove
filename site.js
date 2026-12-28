@@ -54,21 +54,34 @@ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isInte
 els.forEach(function(e){io.observe(e)});heads.forEach(function(h){if(h!==h1)io.observe(h)});
 })();
 
-// hero background video: the photo always loads first, and stays for reduced motion, data saver, very slow connections or if the video fails
+// hero background video: the page and photo always load first, then the whole video is fetched quietly in the background and only then shown, so it never stalls.
+// the photo stays for reduced motion, data saver, very slow connections or if the video fails
 (function(){
 var v=document.getElementById('hv'),b=document.getElementById('hvb');if(!v||!b)return;
-var hero=v.parentNode,rm=matchMedia('(prefers-reduced-motion: reduce)'),n=navigator.connection||{},stopped=false,seen=true,ready=false;
+var hero=v.parentNode,rm=matchMedia('(prefers-reduced-motion: reduce)'),n=navigator.connection||{},stopped=false,seen=true,ready=false,asked=false,settled=false,ac=null,root=document.getElementById('root');
 if(n.saveData||/2g$/.test(n.effectiveType||''))return;
 function play(){if(!ready||stopped||!seen||rm.matches||document.hidden)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
-function start(){if(rm.matches||v.src)return;v.muted=true;v.src=v.getAttribute(matchMedia('(max-width:760px) and (orientation:portrait)').matches?'data-tall':'data-wide');v.preload='auto';v.load()}
-// wait until enough has arrived to play without stalling
+// scrolling on before it has arrived cancels the download, so the photos further down get the whole connection; it starts again back at the top
+function start(){if(rm.matches||asked||!settled||!seen)return;asked=true;ac=window.AbortController?new AbortController():null;
+fetch(v.getAttribute(matchMedia('(max-width:760px) and (orientation:portrait)').matches?'data-tall':'data-wide'),{priority:'low',signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(f){ac=null;v.muted=true;v.src=URL.createObjectURL(f);v.preload='auto';v.load()}).catch(function(e){ac=null;if(e&&e.name==='AbortError')asked=false})}
 v.addEventListener('canplaythrough',function(){ready=true;play()});
-v.addEventListener('playing',function(){hero.classList.add('playing');b.hidden=false});
+v.addEventListener('playing',function(){hero.classList.add('playing');root.classList.add('calm');b.hidden=false});
+v.addEventListener('pause',function(){root.classList.remove('calm')});
 v.addEventListener('error',function(){hero.classList.remove('playing');b.hidden=true});
 b.addEventListener('click',function(){stopped=!stopped;b.classList.toggle('off',stopped);b.setAttribute('aria-label',stopped?'Play background video':'Pause background video');if(stopped)v.pause();else play()});
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen)play();else v.pause()}).observe(hero);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen){play();start()}else{v.pause();if(ac)ac.abort()}}).observe(hero);
 document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else play()});
-var ch=function(){if(rm.matches){v.pause();hero.classList.remove('playing');b.hidden=true}else if(v.src)play();else start()};
+var ch=function(){if(rm.matches){v.pause();hero.classList.remove('playing');b.hidden=true}else if(asked)play();else start()};
 if(rm.addEventListener)rm.addEventListener('change',ch);
-if(document.readyState==='complete')start();else addEventListener('load',start);
+// wait for the page to finish and settle first
+function soon(){setTimeout(function(){settled=true;if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:3000});else start()},800)}
+if(document.readyState==='complete')soon();else addEventListener('load',soon);
+})();
+
+// YouTube: only a picture until someone presses play, so nothing is loaded from YouTube and no cookies are set before that
+(function(){
+var y=document.getElementById('yt');if(!y)return;
+y.firstElementChild.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
+var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y.getAttribute('data-yt')+'?autoplay=1&rel=0&playsinline=1';f.title='Winter hike to Zbojnícka chata, High Tatras, Slovakia';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+y.classList.add('on');y.replaceChildren(f);f.focus()});
 })();
