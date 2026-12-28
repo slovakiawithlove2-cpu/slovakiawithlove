@@ -53,3 +53,22 @@ els.forEach(function(e){e.classList.add('rv');var i=Array.prototype.indexOf.call
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var t=x.target;io.unobserve(t);t.classList.add('in');if(t.classList.contains('rv')&&!t.classList.contains('split'))setTimeout(function(){t.classList.remove('rv','in');t.style.transitionDelay=''},1800)})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
 els.forEach(function(e){io.observe(e)});heads.forEach(function(h){if(h!==h1)io.observe(h)});
 })();
+
+// hero background video: the photo always loads first, and stays for reduced motion, data saver, very slow connections or if the video fails
+(function(){
+var v=document.getElementById('hv'),b=document.getElementById('hvb');if(!v||!b)return;
+var hero=v.parentNode,rm=matchMedia('(prefers-reduced-motion: reduce)'),n=navigator.connection||{},stopped=false,seen=true,ready=false;
+if(n.saveData||/2g$/.test(n.effectiveType||''))return;
+function play(){if(!ready||stopped||!seen||rm.matches||document.hidden)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function start(){if(rm.matches||v.src)return;v.muted=true;v.src=v.getAttribute(matchMedia('(max-width:760px) and (orientation:portrait)').matches?'data-tall':'data-wide');v.preload='auto';v.load()}
+// wait until enough has arrived to play without stalling
+v.addEventListener('canplaythrough',function(){ready=true;play()});
+v.addEventListener('playing',function(){hero.classList.add('playing');b.hidden=false});
+v.addEventListener('error',function(){hero.classList.remove('playing');b.hidden=true});
+b.addEventListener('click',function(){stopped=!stopped;b.classList.toggle('off',stopped);b.setAttribute('aria-label',stopped?'Play background video':'Pause background video');if(stopped)v.pause();else play()});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen)play();else v.pause()}).observe(hero);
+document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else play()});
+var ch=function(){if(rm.matches){v.pause();hero.classList.remove('playing');b.hidden=true}else if(v.src)play();else start()};
+if(rm.addEventListener)rm.addEventListener('change',ch);
+if(document.readyState==='complete')start();else addEventListener('load',start);
+})();

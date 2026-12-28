@@ -64,6 +64,17 @@ img{max-width:100%}
 .hero .btn:hover{background:rgba(248,252,255,.12);color:#F8FCFF;border-color:#F8FCFF}
 .cue{position:absolute;z-index:2;pointer-events:none;right:clamp(22px,5vw,72px);bottom:clamp(48px,7vw,96px);font-size:10.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;color:rgba(248,252,255,.75);display:flex;align-items:center;gap:14px;animation:fade 1.2s 2.2s both}
 .cue::after{content:"";width:1px;height:56px;background:currentColor;animation:cue 2.4s ease-in-out infinite}
+/* silent background video: fades in over the photo once it is really playing */
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+.hero.playing .hv{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background:linear-gradient(75deg,rgba(15,13,34,.62) 0%,rgba(15,13,34,.46) 40%,rgba(15,13,34,0) 80%)}
+.hero.playing::before{opacity:1}
+.hvb{position:absolute;z-index:4;right:calc(clamp(22px,5vw,72px) + 44px);bottom:clamp(48px,7vw,96px);width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid rgba(248,252,255,.6);border-radius:50%;background:rgba(15,13,34,.35);color:#F8FCFF;cursor:pointer}
+.hvb[hidden]{display:none}
+.hvb:hover{background:rgba(15,13,34,.6)}
+.hvb .pl,.hvb.off .pa{display:none}
+.hvb.off .pl{display:block}
+@media (max-width:760px){.hvb{top:104px;bottom:auto;right:22px}.hero::before{background:linear-gradient(180deg,rgba(15,13,34,0) 22%,rgba(15,13,34,.5) 46%,rgba(15,13,34,.5) 100%)}}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* story */
