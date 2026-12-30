@@ -54,28 +54,35 @@ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isInte
 els.forEach(function(e){io.observe(e)});heads.forEach(function(h){if(h!==h1)io.observe(h)});
 })();
 
-// hero background video: the page and photo always load first, then the whole video is fetched quietly in the background and only then shown, so it never stalls.
+// hero background video: the photo comes first, then the video plays while it downloads, as soon as the browser has enough of it to run without stalling.
 // the photo stays for reduced motion, data saver, very slow connections or if the video fails
 (function(){
 var v=document.getElementById('hv'),b=document.getElementById('hvb');if(!v||!b)return;
-var hero=v.parentNode,rm=matchMedia('(prefers-reduced-motion: reduce)'),n=navigator.connection||{},stopped=false,seen=true,ready=false,asked=false,settled=false,ac=null,root=document.getElementById('root');
+var hero=v.parentNode,img=hero.querySelector('img'),rm=matchMedia('(prefers-reduced-motion: reduce)'),n=navigator.connection||{},stopped=false,seen=true,ready=false,shown=false,asked=false,settled=false,whole=false,timer=0,root=document.getElementById('root');
 if(n.saveData||/2g$/.test(n.effectiveType||''))return;
+function url(){return v.getAttribute(matchMedia('(max-width:760px) and (orientation:portrait)').matches?'data-tall':'data-wide')}
 function play(){if(!ready||stopped||!seen||rm.matches||document.hidden)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
-// scrolling on before it has arrived cancels the download, so the photos further down get the whole connection; it starts again back at the top
-function start(){if(rm.matches||asked||!settled||!seen)return;asked=true;ac=window.AbortController?new AbortController():null;
-fetch(v.getAttribute(matchMedia('(max-width:760px) and (orientation:portrait)').matches?'data-tall':'data-wide'),{priority:'low',signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(f){ac=null;v.muted=true;v.src=URL.createObjectURL(f);v.preload='auto';v.load()}).catch(function(e){ac=null;if(e&&e.name==='AbortError')asked=false})}
-v.addEventListener('canplaythrough',function(){ready=true;play()});
-v.addEventListener('playing',function(){hero.classList.add('playing');root.classList.add('calm');b.hidden=false});
+function go(){clearTimeout(timer);ready=true;play()}
+function start(){if(rm.matches||asked||!settled||!seen)return;asked=true;v.muted=true;v.preload='auto';v.src=url();v.load()}
+// scrolling on before it has started drops the download, so the photos further down get the whole connection; it starts again back at the top
+function drop(){if(!asked||shown||whole)return;clearTimeout(timer);asked=ready=false;v.removeAttribute('src');v.load()}
+v.addEventListener('canplaythrough',go);
+// iPhones only buffer once asked to play, so don't wait for them to report that they are ready
+v.addEventListener('loadedmetadata',function(){clearTimeout(timer);if(!ready)timer=setTimeout(go,2500)});
+v.addEventListener('suspend',function(){if(!ready&&v.readyState>0)go()});
+v.addEventListener('playing',function(){shown=true;hero.classList.add('playing');root.classList.add('calm');b.hidden=false});
 v.addEventListener('pause',function(){root.classList.remove('calm')});
-v.addEventListener('error',function(){hero.classList.remove('playing');b.hidden=true});
+// if playing while downloading isn't possible, fetch the whole file once instead
+v.addEventListener('error',function(){hero.classList.remove('playing');b.hidden=true;if(!asked||whole||!v.getAttribute('src'))return;whole=true;ready=false;
+fetch(url()).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(f){v.src=URL.createObjectURL(f);v.load()}).catch(function(){})});
 b.addEventListener('click',function(){stopped=!stopped;b.classList.toggle('off',stopped);b.setAttribute('aria-label',stopped?'Play background video':'Pause background video');if(stopped)v.pause();else play()});
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen){play();start()}else{v.pause();if(ac)ac.abort()}}).observe(hero);
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen){play();start()}else{v.pause();drop()}}).observe(hero);
 document.addEventListener('visibilitychange',function(){if(document.hidden)v.pause();else play()});
 var ch=function(){if(rm.matches){v.pause();hero.classList.remove('playing');b.hidden=true}else if(asked)play();else start()};
 if(rm.addEventListener)rm.addEventListener('change',ch);
-// wait for the page to finish and settle first
-function soon(){setTimeout(function(){settled=true;if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:3000});else start()},800)}
-if(document.readyState==='complete')soon();else addEventListener('load',soon);
+// begin as soon as the hero photo is in, without waiting for the rest of the page
+function soon(){if(!settled){settled=true;start()}}
+if(img&&img.complete&&img.naturalWidth)soon();else{if(img)img.addEventListener('load',soon);addEventListener('load',soon)}
 })();
 
 // YouTube: only a picture until someone presses play, so nothing is loaded from YouTube and no cookies are set before that
