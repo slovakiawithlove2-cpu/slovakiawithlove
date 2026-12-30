@@ -50,7 +50,7 @@ img{max-width:100%}
 .hero{position:relative;height:100svh;min-height:620px;max-height:1100px;overflow:hidden;background:#14122A;color:#F8FCFF}
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .hero img{animation:heroin 2.4s var(--ease) both,kb 28s ease-in-out 2.4s infinite alternate}
-@keyframes heroin{from{filter:blur(16px);transform:scale(1.08)}to{filter:blur(0);transform:scale(1.02)}}
+@keyframes heroin{from{transform:scale(1.08)}to{transform:scale(1.02)}}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.08)}}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(15,13,34,.45) 0%,rgba(15,13,34,0) 24%,rgba(15,13,34,.05) 48%,rgba(15,13,34,.78) 100%)}
 .hero .over{position:absolute;z-index:3;left:0;right:0;bottom:0;padding-bottom:clamp(48px,7vw,96px)}

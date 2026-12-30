@@ -30,8 +30,8 @@
 {"@type":"WebPage","@id":"https://slovakiawithlove.com/#webpage","url":"https://slovakiawithlove.com/","name":"High Tatras Slovakia: Hiking & Travel | Slovakia with Love","inLanguage":"en-GB","isPartOf":{"@id":"https://slovakiawithlove.com/#website"},"about":{"@id":"https://slovakiawithlove.com/#tatras"},"primaryImageOfPage":"https://slovakiawithlove.com/images/tatras-lake-peaks-cloud-2400.jpg","dateModified":"2026-12-24"},
 {"@type":"TouristDestination","@id":"https://slovakiawithlove.com/#tatras","name":"High Tatras","description":"The highest mountain range in the Carpathians, in northern Slovakia above Poprad, with granite peaks, glacial lakes (plesá) and marked hiking trails.","containedInPlace":{"@type":"Country","name":"Slovakia"},"touristType":["Hikers","Families","Skiers"]}]}
 </script>
-<link rel="preload" as="image" href="images/tatras-lake-peaks-cloud-1600.jpg" imagesrcset="images/tatras-lake-peaks-cloud-800.jpg 800w, images/tatras-lake-peaks-cloud-1600.jpg 1600w, images/tatras-lake-peaks-cloud-2400.jpg 2400w" imagesizes="100vw" media="(min-width:761px)" fetchpriority="high">
-<link rel="preload" as="image" href="images/misty-waterfall-tatras-800.jpg" imagesrcset="images/misty-waterfall-tatras-800.jpg 800w, images/misty-waterfall-tatras-1200.jpg 1200w" imagesizes="100vw" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="images/tatras-lake-peaks-cloud-1600.webp" imagesrcset="images/tatras-lake-peaks-cloud-1600.webp 1600w, images/tatras-lake-peaks-cloud-2400.webp 2400w, images/tatras-lake-peaks-cloud-2880.webp 2880w" imagesizes="100vw" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="images/misty-waterfall-tatras-800.webp" imagesrcset="images/misty-waterfall-tatras-800.webp 800w, images/misty-waterfall-tatras-1200.webp 1200w, images/misty-waterfall-tatras-1800.webp 1800w" imagesizes="max(100vw, 75vh)" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" href="fonts/InstrumentSerif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Manrope-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -63,10 +63,12 @@
 <main>
 <section id="home" class="hero">
 <picture>
-<source media="(max-width:760px)" srcset="images/misty-waterfall-tatras-800.jpg 800w, images/misty-waterfall-tatras-1200.jpg 1200w" sizes="100vw">
+<source type="image/webp" media="(max-width:760px)" srcset="images/misty-waterfall-tatras-800.webp 800w, images/misty-waterfall-tatras-1200.webp 1200w, images/misty-waterfall-tatras-1800.webp 1800w" sizes="max(100vw, 75vh)">
+<source media="(max-width:760px)" srcset="images/misty-waterfall-tatras-800.jpg 800w, images/misty-waterfall-tatras-1200.jpg 1200w" sizes="max(100vw, 75vh)">
+<source type="image/webp" srcset="images/tatras-lake-peaks-cloud-1600.webp 1600w, images/tatras-lake-peaks-cloud-2400.webp 2400w, images/tatras-lake-peaks-cloud-2880.webp 2880w" sizes="100vw">
 <img src="images/tatras-lake-peaks-cloud-2400.jpg" srcset="images/tatras-lake-peaks-cloud-800.jpg 800w, images/tatras-lake-peaks-cloud-1600.jpg 1600w, images/tatras-lake-peaks-cloud-2400.jpg 2400w" sizes="100vw" width="2400" height="1800" fetchpriority="high" alt="Granite peaks, a glacial lake and misty gorges in the High Tatras mountains, Slovakia">
 </picture>
-<video class="hv" id="hv" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1" data-wide="video/hero-loop-desktop.mp4" data-tall="video/hero-loop-phone.mp4"></video>
+<video class="hv" id="hv" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1" data-wide="video/hero-loop-desktop-hd.mp4" data-tall="video/hero-loop-phone-hd.mp4"></video>
 <div class="over"><div class="wrap">
 <h1 class="disp split" id="h1"><span class="eyebrow">High Tatras &nbsp;·&nbsp; Slovakia</span> Europe's <em>hidden</em> mountains.</h1>
 <p class="sub">A British-Slovak family in Poprad, sharing the High Tatras and the rest of Slovakia one trail at a time.</p>
